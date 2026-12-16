@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حارس المياه الذكي</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <b class="logo">💧 حارس المياه</b>
+        <nav>
+            <a href="#about">عن المشروع</a>
+            <a href="#how">طريقة العمل</a>
+            <a href="#parts">المكونات</a>
+            <a href="#status">حالة المياه</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>حارس المياه الذكي</h1>
+            <p class="en">Smart Water Guard</p>
+            <p>جهاز يكشف تسريب المياه، ويطلق إنذاراً، ويوقف المضخة تلقائياً.</p>
+            <a class="btn" href="#about">اعرف المشروع</a>
+        </div>
+        <div class="drop"><span>💧</span></div>
+    </section>
+
+    <main>
+        <section id="about" class="card">
+            <h2>عن المشروع</h2>
+            <p>أحياناً تتسرب المياه من المواسير في بيوتنا ولا ننتبه. المياه تضيع، والفاتورة تزيد، وقد تتضرر الجدران.
+                ومصر تحتاج أن توفر كل نقطة مياه. فقلت: لماذا لا أصنع جهازاً يراقب المياه بدلاً عني؟</p>
+        </section>
+
+        <section id="how" class="card">
+            <h2>طريقة العمل</h2>
+            <div class="grid">
+                <div class="box"><i>1</i>
+                    <h3>يراقب</h3>
+                    <p>الحساس يراقب مرور المياه في الماسورة.</p>
+                </div>
+                <div class="box"><i>2</i>
+                    <h3>ينذر</h3>
+                    <p>عند حدوث تسريب تعمل صفارة الإنذار.</p>
+                </div>
+                <div class="box"><i>3</i>
+                    <h3>يوقف</h3>
+                    <p>تتوقف المضخة تلقائياً حتى لا تضيع المياه.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="parts" class="card">
+            <h2>المكونات</h2>
+            <div class="grid">
+                <div class="box">
+                    <h3>أردوينو</h3>
+                    <p>عقل الجهاز الذي يأخذ القرار.</p>
+                </div>
+                <div class="box">
+                    <h3>حساس التدفق</h3>
+                    <p>مروحة صغيرة تدور مع المياه فيعرف كميتها.</p>
+                </div>
+                <div class="box">
+                    <h3>حساس الضغط</h3>
+                    <p>يقيس ضغط المياه في الماسورة.</p>
+                </div>
+                <div class="box">
+                    <h3>ريلاي</h3>
+                    <p>مفتاح كهربائي يشغل المضخة ويفصلها.</p>
+                </div>
+                <div class="box">
+                    <h3>صفارة وزر</h3>
+                    <p>للإنذار وإعادة التشغيل.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="status" class="card safe" onclick="change()">
+            <h2>حالة المياه</h2>
+            <p class="big" id="msg">آمن، لا يوجد تسريب <span class="x v">✔</span></p>
+        </section>
+    </main>
+
+    <script>
+        function change() {
+            let box = document.getElementById('status');
+            let msg = document.getElementById('msg');
+
+            box.classList.toggle('danger');
+
+            if (box.classList.contains('danger')) {
+                msg.innerHTML = 'خطر! يوجد تسريب <span class="x">✖</span>';
+            } else {
+                msg.innerHTML = 'آمن، لا يوجد تسريب <span class="v">✔</span>';
+            }
+        }
+    </script>
+</body>
+
+</html>
